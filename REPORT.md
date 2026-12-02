@@ -32,9 +32,9 @@ Kết quả đối chiếu nhãn trước và sau khi rà soát:
 
 Một vấn đề đáng chú ý là nhiều nhãn car bị loại bỏ nằm ở vùng dưới cùng của ảnh. Các đối tượng người có kích thước nhỏ hoặc ở xa cũng cần được kiểm tra kỹ để tránh bỏ sót.
 
-**Trường hợp khó quyết định:** [Bổ sung nhận xét thực tế của người rà nhãn về một vật thể nhỏ, bị che khuất hoặc khó phân biệt trong các ảnh trên.]
+**Trường hợp khó quyết định:** Một số phương tiện ở xa có kích thước nhỏ và hình dạng không rõ ràng, gây khó khăn khi quyết định có nên gán nhãn hay không. Ngoài ra, một số người bị che khuất phần thân trên, chỉ nhìn thấy phần thân dưới nên khó xác định chính xác đối tượng và phạm vi bounding box. Trong những trường hợp này, cần dựa vào khả năng nhận diện, kích thước vật thể và chỉ gán nhãn sát phần nhìn thấy, không suy diễn phần bị che khuất.
 
-Tập train sau rà soát có 138 nhãn car và 15 nhãn person, cho thấy sự mất cân bằng giữa hai lớp. Đây là yếu tố cần lưu ý khi bổ sung dữ liệu synthetic.
+Tập train sau rà soát có 138 nhãn car và 15 nhãn person, cho thấy sự mất cân bằng giữa hai lớp. Đây là yếu tố cần lưu ý khi bổ sung dữ liệu synthetic.  
 
 ## 2. Baseline và domain gap
 
@@ -115,7 +115,7 @@ AP50 của car và person lần lượt đạt 66.8 và 66.3, cho thấy kết q
 
 Ảnh kiểm tra: `results/thu4_batch.jpg`.
 
-Nhận xét trực quan: [Kiểm tra ảnh training batch và ghi nhận bounding box, kích thước vật thể, các trường hợp vật thể bị cắt hoặc ghép ảnh.]
+Nhận xét trực quan: Sau khi áp dụng Mosaic, các ảnh thật và ảnh mô phỏng được ghép lại, tạo sự đa dạng về bối cảnh, ánh sáng và kích thước vật thể. Phần lớn bounding box vẫn bám theo đối tượng. Tuy nhiên, một số vật thể nằm gần đường biên ghép ảnh bị cắt một phần, khiến hình dạng không còn đầy đủ. Đây là hạn chế cần lưu ý khi sử dụng Mosaic để tăng cường dữ liệu.
 
 #### Thử nghiệm 5 – Tăng tỷ trọng ảnh thật
 
@@ -135,7 +135,7 @@ Kết quả chưa vượt thu4 về AP50 tổng thể. Do thử nghiệm đồng
 
 Ảnh kiểm tra: `results/thu6_augmented.jpg` và `results/thu6_batch.jpg`.
 
-Nhận xét trực quan: [Bổ sung quan sát về sự thay đổi màu sắc, khả năng nhận diện vật thể và độ phù hợp của bounding box sau biến đổi.]
+Nhận xét trực quan: Sau khi áp dụng Histogram Matching, màu sắc, độ sáng và độ tương phản của ảnh thay đổi rõ rệt, trong khi hình dạng và vị trí vật thể được giữ nguyên. Tuy nhiên, một số ảnh ban đêm xuất hiện hiện tượng quá sáng, nhiễu màu và mất chi tiết tại vùng phản chiếu trên mặt đường, làm giảm tính tự nhiên của ảnh. Đây có thể là một trong những nguyên nhân khiến AP50 tổng thể của thu6 không vượt qua thu4.
 
 ## 4. Kết quả và kết luận
 
