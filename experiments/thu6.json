@@ -1,0 +1,18 @@
+{
+  "note": "Thử Histogram Matching để thu hẹp khác biệt màu sắc giữa ảnh mô phỏng và ảnh thật.",
+  "real": 1,
+  "synth": {
+    "count": 100
+  },
+  "augment": {
+    "mosaic": 0.5
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "synth",
+    "style": "hist"
+  },
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

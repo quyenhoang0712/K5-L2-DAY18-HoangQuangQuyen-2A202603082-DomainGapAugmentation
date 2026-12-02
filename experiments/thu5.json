@@ -1,0 +1,14 @@
+{
+  "note": "Tăng tỷ trọng ảnh thật để giảm ảnh hưởng của domain gap.",
+  "real": 3,
+  "synth": {
+    "count": 100
+  },
+  "augment": {
+    "mosaic": 0.5
+  },
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}
